@@ -1,0 +1,236 @@
+<Window x:Class="DropTune.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DropTune - Fortnite PC Tweaker" Width="880" Height="760" MinWidth="720" MinHeight="560"
+        Background="#F4F5F7" FontFamily="Segoe UI" FontSize="13" WindowStartupLocation="CenterScreen"
+        Icon="Assets/DropTune.ico">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Accent" Color="#5B4BFF"/>
+        <SolidColorBrush x:Key="Muted" Color="#5D6370"/>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderBrush" Value="#E2E4E9"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="CardTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="MinWidth" Value="80"/>
+        </Style>
+        <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource Accent}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Accent}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="MinWidth" Value="150"/>
+            <Setter Property="Padding" Value="6,4"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="4,3"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#1B1D23" Padding="20,14">
+            <StackPanel>
+                <TextBlock Text="DropTune" Foreground="White" FontSize="22" FontWeight="SemiBold"/>
+                <TextBlock Foreground="#A9ADB8"
+                           Text="Fortnite settings and Windows performance tweaks. Every change is backed up and can be reverted."/>
+            </StackPanel>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom" Background="White" BorderBrush="#E2E4E9" BorderThickness="0,1,0,0" Padding="20,8">
+            <TextBlock x:Name="StatusBar" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Text="Ready."/>
+        </Border>
+
+        <TabControl Margin="16,12,16,12">
+            <!-- ============ Fortnite settings ============ -->
+            <TabItem Header="  Fortnite settings  ">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Settings file"/>
+                                <TextBlock x:Name="IniPathText" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                                <StackPanel Orientation="Horizontal" Margin="-6,10,0,0">
+                                    <Button Content="Reload" Click="Reload_Click"/>
+                                    <Button Content="Open folder" Click="OpenFolder_Click"/>
+                                    <Button x:Name="RestoreButton" Content="Undo last save" Click="RestoreBackup_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Display"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="170"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="38"/>
+                                        <RowDefinition Height="38"/>
+                                        <RowDefinition Height="38"/>
+                                        <RowDefinition Height="38"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Style="{StaticResource Label}" Text="Window mode"/>
+                                    <ComboBox x:Name="WindowModeBox" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                        <ComboBoxItem Content="Fullscreen"/>
+                                        <ComboBoxItem Content="Windowed fullscreen"/>
+                                        <ComboBoxItem Content="Windowed"/>
+                                    </ComboBox>
+
+                                    <TextBlock Grid.Row="1" Style="{StaticResource Label}" Text="Resolution"/>
+                                    <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBox x:Name="ResXBox" Width="70"/>
+                                        <TextBlock Text="  x  " VerticalAlignment="Center"/>
+                                        <TextBox x:Name="ResYBox" Width="70"/>
+                                        <Button Content="Use my screen" Click="NativeRes_Click" Margin="10,0,0,0"/>
+                                    </StackPanel>
+
+                                    <TextBlock Grid.Row="2" Style="{StaticResource Label}" Text="Frame rate limit"/>
+                                    <ComboBox x:Name="FpsBox" Grid.Column="1" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+
+                                    <TextBlock Grid.Row="3" Style="{StaticResource Label}" Text="V-Sync"/>
+                                    <CheckBox x:Name="VSyncBox" Grid.Column="1" Grid.Row="3" VerticalAlignment="Center"
+                                              Content="On (removes tearing, adds input delay)"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,10">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Content="Competitive preset" Click="CompetitivePreset_Click"/>
+                                    </StackPanel>
+                                    <TextBlock Style="{StaticResource CardTitle}" Text="Graphics quality" Margin="0" VerticalAlignment="Center"/>
+                                </DockPanel>
+                                <Border Background="#F1EFFF" CornerRadius="6" Padding="12,10" Margin="0,0,0,12">
+                                    <StackPanel>
+                                        <TextBlock Text="Potato textures (NVIDIA)" FontWeight="SemiBold"/>
+                                        <TextBlock Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,4,0,8" FontSize="12"
+                                                   Text="Sets a texture LOD bias in Fortnite's NVIDIA driver profile (like NVIDIA Profile Inspector), so textures go blurrier than the lowest in-game option. Also clamps negative LOD bias and turns on 8x Sparse Grid transparency supersampling. Set Rendering Mode to DirectX 12 in Fortnite, and restart the game after changing this. Choosing Off puts the driver settings back the way they were."/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <ComboBox x:Name="PotatoTexturesBox" MinWidth="230"/>
+                                            <Button x:Name="PotatoTexturesApply" Content="Apply" Style="{StaticResource Primary}" Click="PotatoTexturesApply_Click" Margin="8,0,0,0"/>
+                                            <TextBlock x:Name="PotatoTexturesStatus" VerticalAlignment="Center" Margin="12,0,0,0" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Background="#F6F7F9" CornerRadius="6" Padding="12,10" Margin="0,0,0,12">
+                                    <StackPanel>
+                                        <CheckBox x:Name="PotatoBox" Content="Lowest settings mode" FontWeight="SemiBold" Click="PotatoBox_Click"/>
+                                        <TextBlock Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="20,4,0,0" FontSize="12"
+                                                   Text="Saves right away: every quality setting to its lowest, 3D resolution to 50% and low-detail meshes. Turning it off puts back exactly what you had before."/>
+                                    </StackPanel>
+                                </Border>
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="170"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="60"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Style="{StaticResource Label}" Text="3D resolution"/>
+                                    <Slider x:Name="ResQualitySlider" Grid.Column="1" Minimum="25" Maximum="100"
+                                            IsSnapToTickEnabled="True" TickFrequency="1" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" VerticalAlignment="Center" Margin="10,0,0,0"
+                                               Text="{Binding Value, ElementName=ResQualitySlider, StringFormat={}{0:0}%}"/>
+                                </Grid>
+                                <Grid x:Name="QualityGrid"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Save settings"
+                                        Click="SaveIni_Click" VerticalAlignment="Center" MinWidth="130"/>
+                                <StackPanel>
+                                    <CheckBox x:Name="ReadOnlyBox" Content="Lock the file after saving (read-only)"/>
+                                    <TextBlock Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="20,4,0,0" FontSize="12"
+                                               Text="Stops Fortnite from resetting these values after updates. While locked, changes you make in the game's own settings menu won't be kept."/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ============ Windows performance ============ -->
+            <TabItem Header="  Windows performance  ">
+                <DockPanel Margin="12">
+                    <Border DockPanel.Dock="Top" Style="{StaticResource Card}">
+                        <StackPanel>
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="Refresh" Click="RefreshTweaks_Click"/>
+                                    <Button Content="Revert all" Click="RevertAll_Click"/>
+                                    <Button Content="Apply all" Style="{StaticResource Primary}" Click="ApplyAll_Click"/>
+                                </StackPanel>
+                                <TextBlock Style="{StaticResource CardTitle}" Text="Windows tweaks" Margin="0" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <DockPanel Margin="0,12,0,0">
+                                <Button DockPanel.Dock="Right" Content="Browse..." Click="BrowseExe_Click"/>
+                                <TextBlock Text="Fortnite game file:" Style="{StaticResource Label}"/>
+                                <TextBlock x:Name="ExePathText" VerticalAlignment="Center" Foreground="{StaticResource Muted}"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="TweakList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource Card}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14"/>
+                                                    <Border Background="{Binding StatusBrush}" CornerRadius="9" Padding="8,1"
+                                                            Margin="10,0,0,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding StatusText}" Foreground="White" FontSize="11"/>
+                                                    </Border>
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Foreground="#5D6370" Margin="0,4,0,0"/>
+                                                <TextBlock Text="{Binding Note}" Visibility="{Binding NoteVisibility}" TextWrapping="Wrap"
+                                                           Foreground="#8A5A00" FontSize="12" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                                                <Button Content="Revert" Click="RevertTweak_Click" IsEnabled="{Binding CanRevert}"/>
+                                                <Button Content="Apply" Style="{StaticResource Primary}" Click="ApplyTweak_Click"
+                                                        IsEnabled="{Binding CanApply}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

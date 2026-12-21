@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>DropTune</AssemblyName>
+    <RootNamespace>DropTune</RootNamespace>
+    <Version>0.1.0</Version>
+    <ApplicationIcon>Assets\DropTune.ico</ApplicationIcon>
+    <Product>DropTune</Product>
+    <AssemblyTitle>DropTune - Fortnite PC Tweaker</AssemblyTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\DropTune.ico" />
+  </ItemGroup>
+
+</Project>
